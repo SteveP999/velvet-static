@@ -10,7 +10,7 @@ gtag('js', new Date());
 gtag('config', 'G-4PCFSEQJZ1');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Velvet Static — Synth-pop / Cold-wave / Dream Pop</title>
+<title>Velvet Static â Synth-pop / Cold-wave / Dream Pop</title>
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -226,6 +226,9 @@ a{color:inherit}
 .album-header-row .album-badge{margin-bottom:0;flex-shrink:0}
 .album-title{font-family:'Bebas Neue',serif;font-size:clamp(1.4rem,2.8vw,2.2rem);font-weight:400;color:var(--white);line-height:1.15;margin-bottom:0}
 .album-artist-inline{font-family:'Barlow Condensed',serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.album-share-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;background:transparent;border:1px solid var(--line);color:var(--accent);cursor:pointer;flex-shrink:0}
+.album-share-btn svg{width:13px;height:13px;fill:currentColor}
+.album-share-btn:hover{opacity:.7}
 .album-badge{font-family:'Barlow Condensed',serif;display:inline-block;font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:.28rem .85rem;margin-bottom:1.2rem}
 .latest-title{font-family:'Bebas Neue',serif;font-size:clamp(1.9rem,3.6vw,3rem);font-weight:400;color:var(--white);line-height:1.12;margin-bottom:.4rem;text-transform:uppercase}
 .latest-sub,.album-artist{font-family:'Barlow Condensed',serif;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem}
@@ -919,7 +922,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:4rem 2re
 
 @media(min-width:601px){
 @media(max-width:600px){
-  /* ── Phone layout ── */
+  /* ââ Phone layout ââ */
   .latest-inner{
     display:flex !important;
     flex-direction:column !important;
@@ -1038,7 +1041,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:4rem 2re
 footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var(--video-bg) center center / cover fixed no-repeat,transparent!important;padding:2.35rem 2rem 2.75rem!important;}
 } /* end @media min-width:601px */
 
-/* ═══ PHONE FINAL OVERRIDE (max-width:600px) - wins over everything ═══ */
+/* âââ PHONE FINAL OVERRIDE (max-width:600px) - wins over everything âââ */
 @media only screen and (max-width:600px){
   /* Album layout - force flex column for ALL variants */
   .album-layout{
@@ -1120,6 +1123,21 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
   .latest-info{order:1!important;width:100%!important}
 }
 
+.egg-badge{background:transparent;border:1px solid var(--line);color:var(--accent);cursor:pointer;font-size:1rem;padding:.3rem .6rem;margin-left:.75rem;border-radius:4px}
+.egg-badge:hover{background:var(--accent-glow)}
+.egg-player-hint{background:none;border:none;color:var(--accent);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;cursor:pointer;padding:0;margin-top:.3rem;display:none}
+.egg-alt-btn{display:flex !important;align-items:center;justify-content:center;width:28px;height:28px;padding:0;background:transparent;border:1px dashed var(--accent);color:var(--accent);font-size:.6rem;cursor:pointer;margin-left:.4rem}
+.egg-modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+.egg-modal{position:relative;max-width:420px;width:100%;background:var(--black);border:1px solid var(--accent);padding:2rem;color:var(--cream)}
+.egg-modal-close{position:absolute;top:.5rem;right:.75rem;background:none;border:none;color:var(--cream);font-size:1.4rem;cursor:pointer}
+.egg-modal h3{margin:0 0 1rem;font-size:1rem;letter-spacing:.03em;line-height:1.4}
+.egg-modal input{width:100%;margin-bottom:.6rem;padding:.5rem;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--cream);box-sizing:border-box}
+.egg-modal button.egg-submit{background:var(--accent);color:var(--black);border:none;padding:.6rem 1.2rem;cursor:pointer;font-weight:700;text-transform:uppercase;font-size:.75rem;letter-spacing:.1em}
+.egg-modal .egg-hint-link{display:inline-block;margin:.25rem 0 .5rem;font-size:.7rem;text-decoration:underline;cursor:pointer;color:var(--accent)}
+.egg-modal .egg-feedback{font-size:.78rem;margin-top:.5rem;min-height:1.1em}
+.egg-toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--black);border:1px solid var(--accent);color:var(--cream);padding:.6rem 1.2rem;font-size:.78rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:998;max-width:90vw;text-align:center}
+.egg-toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+
 </style>
 </head>
 <body>
@@ -1141,7 +1159,7 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
   <div class="stage-inner">
     <div class="stage-logo"><img src="images/logos/velvet-static-logo.png" alt="Velvet Static logo" onerror="this.style.display='none';document.getElementById('stage-fallback').style.display='block';"></div>
     <h1 id="stage-fallback" class="stage-title-fallback">Velvet Static</h1>
-    <div class="stage-tag">Hello Texas Records · Country</div>
+    <div class="stage-tag">Hello Texas Records Â· Country</div>
     <p class="stage-tagline">The internet made her famous.   But it never made her happy.</p>
     <div class="stage-actions">
       <button class="cta-primary" onclick="playLatest()">Listen Now</button>
@@ -1188,6 +1206,7 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
     <div>
       <div id="p-title" class="p-title"></div>
       <div id="p-sub" class="p-sub"></div>
+      <button id="egg-player-hint" class="egg-player-hint" onclick="eggHintForCurrentSong()" style="display:none">Need a hint?</button>
     </div>
   </div>
   <div class="p-controls">
@@ -1206,8 +1225,15 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
   <div class="p-extra"><input id="volume" type="range" min="0" max="1" step="0.01" value="0.85"></div>
 </div>
 
+<div id="egg-modal-backdrop" class="egg-modal-backdrop" style="display:none" onclick="if(event.target===this) closeEggModal()">
+  <div class="egg-modal">
+    <button class="egg-modal-close" onclick="closeEggModal()" aria-label="Close">&times;</button>
+    <div id="egg-modal-body"></div>
+  </div>
+</div>
+
 <audio id="audio"></audio>
-<script id="artist-data" type="application/json">{"artist": {"id": "velvet-static", "name": "Velvet Static", "genre": "Synth-pop / Cold-wave / Dream Pop", "tagline": "The internet made her famous.   But it never made her happy.", "bio": "The internet made her famous.   But it never made her happy.", "theme": "warm_country", "logo": "images/logos/velvet-static-logo.png", "hero": "images/artist/velvet-static-hero-photo.png", "discographyBg": "images/artist/velvet-static-discography-bg.png", "videoBg": "images/artist/velvet-static-video-bg.png", "photos": ["images/artist/velvet-static-photo-1.png", "images/artist/velvet-static-photo-2.png", "images/artist/velvet-static-photo-3.png"]}, "latest": {"title": "Hit The Peak", "artist": "Velvet Static", "album": "Velvet Static", "type": "Latest Single", "cover": "images/covers/velvet-static-hit-the-peak-cover.png", "image": "images/covers/velvet-static-hit-the-peak-cover.png", "audio": "https://www.dropbox.com/scl/fi/z2j290ir55hetk54q8x8u/hit-the-peak-by-velvet-static.mp3?rlkey=6dshx8xxdezk4i2h8ymwcvqbk&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/z2j290ir55hetk54q8x8u/hit-the-peak-by-velvet-static.mp3?rlkey=6dshx8xxdezk4i2h8ymwcvqbk&raw=1", "videos": [{"youtube": "https://youtu.be/mZ-_JQdR29k?si=kvtUJHtxgiOgKJ3o", "title": "Official Video", "order": 1}]}, "songs": [{"id": "velvet-static-hit-the-peak", "num": "01", "title": "Hit The Peak", "artist": "Velvet Static", "album": "Velvet Static", "trackNumber": 1, "albumOrder": 1, "albumCover": "images/covers/velvet-static-velvet-static-ALBUM-cover.png", "type": "single", "isLatest": true, "cover": "images/covers/velvet-static-hit-the-peak-cover.png", "audio": "https://www.dropbox.com/scl/fi/z2j290ir55hetk54q8x8u/hit-the-peak-by-velvet-static.mp3?rlkey=6dshx8xxdezk4i2h8ymwcvqbk&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/z2j290ir55hetk54q8x8u/hit-the-peak-by-velvet-static.mp3?rlkey=6dshx8xxdezk4i2h8ymwcvqbk&raw=1", "videos": [{"youtube": "https://youtu.be/mZ-_JQdR29k?si=kvtUJHtxgiOgKJ3o", "title": "Official Video", "order": 1}], "includeOnRadio": true, "includeOnHomepage": true, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}], "hasVideoSection": true}</script>
+<script id="artist-data" type="application/json">{"artist": {"id": "velvet-static", "name": "Velvet Static", "genre": "Synth-pop / Cold-wave / Dream Pop", "tagline": "The internet made her famous.   But it never made her happy.", "bio": "The internet made her famous.   But it never made her happy.", "theme": "warm_country", "logo": "images/logos/velvet-static-logo.png", "hero": "images/artist/velvet-static-hero-photo.png", "discographyBg": "images/artist/velvet-static-discography-bg.png", "videoBg": "images/artist/velvet-static-video-bg.png", "photos": ["images/artist/velvet-static-photo-1.png", "images/artist/velvet-static-photo-2.png", "images/artist/velvet-static-photo-3.png"]}, "latest": {"title": "Hit The Peak", "artist": "Velvet Static", "album": "Velvet Static", "type": "Latest Single", "cover": "images/covers/velvet-static-hit-the-peak-cover.png", "image": "images/covers/velvet-static-hit-the-peak-cover.png", "audio": "https://www.dropbox.com/scl/fi/z2j290ir55hetk54q8x8u/hit-the-peak-by-velvet-static.mp3?rlkey=6dshx8xxdezk4i2h8ymwcvqbk&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/z2j290ir55hetk54q8x8u/hit-the-peak-by-velvet-static.mp3?rlkey=6dshx8xxdezk4i2h8ymwcvqbk&raw=1", "videos": [{"youtube": "https://youtu.be/mZ-_JQdR29k?si=kvtUJHtxgiOgKJ3o", "title": "Official Video", "order": 1}]}, "songs": [{"id": "velvet-static-hit-the-peak", "num": "01", "title": "Hit The Peak", "artist": "Velvet Static", "album": "Velvet Static", "trackNumber": 1, "albumOrder": 1, "albumCover": "images/covers/velvet-static-velvet-static-ALBUM-cover.png", "type": "single", "isLatest": true, "cover": "images/covers/velvet-static-hit-the-peak-cover.png", "audio": "https://www.dropbox.com/scl/fi/z2j290ir55hetk54q8x8u/hit-the-peak-by-velvet-static.mp3?rlkey=6dshx8xxdezk4i2h8ymwcvqbk&raw=1", "audioSrc": "https://www.dropbox.com/scl/fi/z2j290ir55hetk54q8x8u/hit-the-peak-by-velvet-static.mp3?rlkey=6dshx8xxdezk4i2h8ymwcvqbk&raw=1", "videos": [{"youtube": "https://youtu.be/mZ-_JQdR29k?si=kvtUJHtxgiOgKJ3o", "title": "Official Video", "order": 1}], "includeOnRadio": true, "includeOnHomepage": true, "explicit": false, "tags": [], "streaming": {"spotify": "", "apple": "", "youtubeMusic": ""}}], "hasVideoSection": true, "easterEgg": null}</script>
 <script>
 const DATA = JSON.parse(document.getElementById('artist-data').textContent);
 const SONGS = DATA.songs || [];
@@ -1499,7 +1525,7 @@ function renderAlbums() {
     albums.get(album).push(song);
   });
 
-  let html = '<div class="discography-header"><div class="section-eyebrow">Latest Releases</div><h2 class="section-title">Discography</h2><div class="rule"></div></div>';
+  let html = '<div class="discography-header"><div class="section-eyebrow">Latest Releases</div><h2 class="section-title">Discography</h2><div class="rule"></div>' + (DATA.easterEgg ? '<button id="egg-badge" class="egg-badge" onclick="openEggModal()" title="Hmm...">' + esc(DATA.easterEgg.badge || 'ðµ') + '</button>' : '') + '</div>';
 
   Array.from(albums.entries()).forEach(([album, songs], idx) => {
     const orderedSongs = [...songs].sort((a, b) => trackOrder(a) - trackOrder(b) || String(a.title || '').localeCompare(String(b.title || '')));
@@ -1514,6 +1540,7 @@ function renderAlbums() {
           <div class="track-title" title="${esc(song.title)}">${esc(song.title)}</div>
           <div class="track-badge-cell">${latestBadge}</div>
           <button class="track-play-btn" onclick="playSongById('${esc(song.id)}')" aria-label="Play ${esc(song.title)}">&#9654;</button>
+          ${eggAltButton(song)}
         </div>
         ${streamingRow(song)}
       `;
@@ -1563,6 +1590,7 @@ function renderAlbums() {
               <span class="album-badge">Album</span>
               <h2 class="album-title">${esc(album)}</h2>
               <span class="album-artist-inline">${esc(DATA.artist.name)}</span>
+              <button class="album-share-btn" onclick="event.stopPropagation();shareAlbum('${esc(album)}')" title="Share this album" aria-label="Share this album"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></button>
             </div>
             <div class="tracklist">${trackRows}</div>
           </div>
@@ -1588,6 +1616,29 @@ window.toggleAlbum = function(slug) {
   if (chevron) chevron.style.transform = isOpen ? 'rotate(-90deg)' : 'rotate(0deg)';
 };
 
+function htrSlugify(text) {
+  text = String(text || '').toLowerCase();
+  text = text.split('&').join('and');
+  text = text.split(String.fromCharCode(39)).join('');
+  text = text.split(String.fromCharCode(8217)).join('');
+  text = text.split(String.fromCharCode(8216)).join('');
+  text = text.replace(/[^a-z0-9]+/g, '-');
+  return text.replace(/^-+|-+$/g, '');
+}
+window.shareAlbum = function(albumName) {
+  var artistSlug = DATA.artist.id;
+  var albumSlug = htrSlugify(albumName);
+  var url = 'https://hellotexasrecords.com/album/' + artistSlug + '/' + albumSlug + '/';
+  var shareTitle = albumName + ' by ' + DATA.artist.name;
+  if (navigator.share) {
+    navigator.share({ title: shareTitle, url: url }).catch(function(){});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function(){ eggToast('Link copied'); }).catch(function(){ eggToast(url); });
+  } else {
+    window.prompt('Copy this link:', url);
+  }
+};
+
 function playLatest() {
   const latest = SONGS.find(s => s.isLatest) || SONGS[0];
   if (latest) playSongById(latest.id);
@@ -1603,7 +1654,7 @@ function playIndex(idx) {
   audio.src = song.audio || song.audioSrc;
   document.getElementById('p-thumb').src = songCover(song);
   document.getElementById('p-title').textContent = song.title;
-  document.getElementById('p-sub').textContent = `${song.artist || DATA.artist.name} • ${song.album || ''}`;
+  document.getElementById('p-sub').textContent = `${song.artist || DATA.artist.name} â¢ ${song.album || ''}`;
   document.getElementById('player').classList.add('visible');
   audio.play();
   try { if (typeof gtag === 'function') gtag('event', 'play_song', { song_id: song.id, song_title: song.title, artist: song.artist || DATA.artist.name, album: song.album || '' }); } catch(e) {}
@@ -1674,6 +1725,121 @@ renderVideo();
 renderAlbums();
 PLAY_ORDER = computePlayOrder();
 restoreShuffleState();
+initEasterEgg();
+
+function eggUnlockKey() {
+  return 'htr_egg_unlocked_' + ((DATA.artist && DATA.artist.id) || 'artist');
+}
+function eggIsUnlocked() {
+  try { return localStorage.getItem(eggUnlockKey()) === '1'; } catch(e) { return false; }
+}
+function eggNormTitle(t) {
+  return String(t || '').toLowerCase()
+    .replace(/\(acoustic\)|\(studio\)|\(original mix\)/g, '')
+    .replace(/[^a-z0-9 ]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function eggAltButton(song) {
+  if (!DATA.easterEgg || !eggIsUnlocked()) return '';
+  const alt = DATA.easterEgg.alternates[eggNormTitle(song.title)];
+  if (!alt) return '';
+  var q = String.fromCharCode(39);
+  return '<button class="egg-alt-btn" onclick="event.stopPropagation();playEggAlt(' + q + esc(alt.id) + q + ')" title="Play alternate version" aria-label="Play alternate version of ' + esc(song.title) + '">&#8635;</button>';
+}
+function playEggAlt(id) {
+  if (!DATA.easterEgg) return;
+  const alts = Object.values(DATA.easterEgg.alternates || {});
+  const song = alts.find(function(s) { return s.id === id; });
+  if (!song || !(song.audio || song.audioSrc)) return;
+  currentIndex = -1;
+  audio.src = song.audio || song.audioSrc;
+  document.getElementById('p-thumb').src = songCover(song);
+  document.getElementById('p-title').textContent = song.title;
+  document.getElementById('p-sub').textContent = (song.artist || DATA.artist.name) + ' â¢ ' + (song.album || '') + ' (alt)';
+  document.getElementById('player').classList.add('visible');
+  audio.play();
+  document.getElementById('p-playbtn').innerHTML = '&#10074;&#10074;';
+}
+function eggHintForCurrentSong() {
+  if (!DATA.easterEgg) return;
+  var msg;
+  var song = currentIndex >= 0 ? SONGS[currentIndex] : null;
+  if (song && eggNormTitle(song.title) === DATA.easterEgg.clueSongKey) {
+    msg = DATA.easterEgg.clue2;
+  } else if (song) {
+    msg = DATA.easterEgg.hints[eggNormTitle(song.title)] || DATA.easterEgg.defaultHint;
+  } else {
+    msg = DATA.easterEgg.defaultHint;
+  }
+  eggToast(msg);
+}
+function eggToast(msg) {
+  var el = document.getElementById('egg-toast');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'egg-toast';
+    el.className = 'egg-toast';
+    document.body.appendChild(el);
+  }
+  el.textContent = msg;
+  el.classList.add('visible');
+  clearTimeout(window.__eggToastTimer);
+  window.__eggToastTimer = setTimeout(function() { el.classList.remove('visible'); }, 4000);
+}
+function openEggModal() {
+  if (!DATA.easterEgg) return;
+  var body = document.getElementById('egg-modal-body');
+  if (eggIsUnlocked()) {
+    body.innerHTML = '<h3>Found it.</h3><p class="egg-feedback">Already cracked â check the discography for the alternate versions.</p>';
+  } else {
+    body.innerHTML =
+      '<h3>' + esc(DATA.easterEgg.question) + '</h3>' +
+      '<input id="egg-answer-1" type="text" placeholder="First artist">' +
+      '<input id="egg-answer-2" type="text" placeholder="Second artist">' +
+      '<div><span class="egg-hint-link" onclick="eggShowHint()">Need a hint?</span></div>' +
+      '<div id="egg-hint-text" class="egg-feedback"></div>' +
+      '<div><button class="egg-submit" onclick="checkEggAnswer()">Submit</button></div>' +
+      '<div id="egg-feedback" class="egg-feedback"></div>';
+  }
+  document.getElementById('egg-modal-backdrop').style.display = 'flex';
+}
+function closeEggModal() {
+  document.getElementById('egg-modal-backdrop').style.display = 'none';
+}
+var __eggHintStage = 0;
+function eggShowHint() {
+  __eggHintStage++;
+  var el = document.getElementById('egg-hint-text');
+  if (!el) return;
+  if (__eggHintStage === 1) el.textContent = DATA.easterEgg.clue1;
+  else el.textContent = DATA.easterEgg.clue2;
+}
+function eggAnswerMatches(value, group) {
+  var v = String(value || '').toLowerCase().trim();
+  return (group || []).some(function(accepted) { return v === String(accepted).toLowerCase().trim(); });
+}
+function checkEggAnswer() {
+  var a1 = document.getElementById('egg-answer-1').value;
+  var a2 = document.getElementById('egg-answer-2').value;
+  var groups = DATA.easterEgg.answers || [];
+  var ok1 = eggAnswerMatches(a1, groups[0]) || eggAnswerMatches(a2, groups[0]);
+  var ok2 = eggAnswerMatches(a2, groups[1]) || eggAnswerMatches(a1, groups[1]);
+  var fb = document.getElementById('egg-feedback');
+  if (ok1 && ok2) {
+    try { localStorage.setItem(eggUnlockKey(), '1'); } catch(e) {}
+    fb.textContent = 'Got it â the alternate versions are now live in the discography.';
+    renderAlbums();
+    setTimeout(closeEggModal, 1800);
+  } else {
+    fb.textContent = 'Not quite. Try again.';
+  }
+}
+function initEasterEgg() {
+  if (!DATA.easterEgg) return;
+  var hintBtn = document.getElementById('egg-player-hint');
+  if (hintBtn) hintBtn.style.display = 'inline-block';
+}
 </script>
 </body>
 </html>
