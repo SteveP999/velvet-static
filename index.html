@@ -10,7 +10,7 @@ gtag('js', new Date());
 gtag('config', 'G-4PCFSEQJZ1');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Velvet Static â Synth-pop / Cold-wave / Dream Pop</title>
+<title>Velvet Static — Synth-pop / Cold-wave / Dream Pop</title>
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -229,6 +229,10 @@ a{color:inherit}
 .album-share-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;background:transparent;border:1px solid var(--line);color:var(--accent);cursor:pointer;flex-shrink:0}
 .album-share-btn svg{width:13px;height:13px;fill:currentColor}
 .album-share-btn:hover{opacity:.7}
+.viz-btn{display:inline-flex;align-items:center;gap:.4rem;height:26px;padding:0 .65rem;background:transparent;border:1px solid var(--line);color:var(--accent);cursor:pointer;flex-shrink:0;font-family:'Barlow Condensed',serif;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.viz-btn svg{width:13px;height:13px;fill:currentColor}
+.viz-btn:hover{background:var(--accent);color:var(--black)}
+.p-info .viz-btn{height:24px;margin-top:.3rem;font-size:.6rem}
 .album-badge{font-family:'Barlow Condensed',serif;display:inline-block;font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:.28rem .85rem;margin-bottom:1.2rem}
 .latest-title{font-family:'Bebas Neue',serif;font-size:clamp(1.9rem,3.6vw,3rem);font-weight:400;color:var(--white);line-height:1.12;margin-bottom:.4rem;text-transform:uppercase}
 .latest-sub,.album-artist{font-family:'Barlow Condensed',serif;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem}
@@ -922,7 +926,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:4rem 2re
 
 @media(min-width:601px){
 @media(max-width:600px){
-  /* ââ Phone layout ââ */
+  /* ── Phone layout ── */
   .latest-inner{
     display:flex !important;
     flex-direction:column !important;
@@ -1041,7 +1045,7 @@ footer{background:var(--black);border-top:1px solid var(--line);padding:4rem 2re
 footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var(--video-bg) center center / cover fixed no-repeat,transparent!important;padding:2.35rem 2rem 2.75rem!important;}
 } /* end @media min-width:601px */
 
-/* âââ PHONE FINAL OVERRIDE (max-width:600px) - wins over everything âââ */
+/* ═══ PHONE FINAL OVERRIDE (max-width:600px) - wins over everything ═══ */
 @media only screen and (max-width:600px){
   /* Album layout - force flex column for ALL variants */
   .album-layout{
@@ -1159,7 +1163,7 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
   <div class="stage-inner">
     <div class="stage-logo"><img src="images/logos/velvet-static-logo.png" alt="Velvet Static logo" onerror="this.style.display='none';document.getElementById('stage-fallback').style.display='block';"></div>
     <h1 id="stage-fallback" class="stage-title-fallback">Velvet Static</h1>
-    <div class="stage-tag">Hello Texas Records Â· Country</div>
+    <div class="stage-tag">Hello Texas Records · Country</div>
     <p class="stage-tagline">The internet made her famous.   But it never made her happy.</p>
     <div class="stage-actions">
       <button class="cta-primary" onclick="playLatest()">Listen Now</button>
@@ -1206,6 +1210,7 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
     <div>
       <div id="p-title" class="p-title"></div>
       <div id="p-sub" class="p-sub"></div>
+      <button id="p-viz" class="viz-btn" onclick="openVisualizer()" title="See this song in the visualizer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h3v10H3zM8 4h3v16H8zM13 13h3v7h-3zM18 7h3v13h-3z"/></svg>Visualizer</button>
       <button id="egg-player-hint" class="egg-player-hint" onclick="eggHintForCurrentSong()" style="display:none">Need a hint?</button>
     </div>
   </div>
@@ -1525,7 +1530,7 @@ function renderAlbums() {
     albums.get(album).push(song);
   });
 
-  let html = '<div class="discography-header"><div class="section-eyebrow">Latest Releases</div><h2 class="section-title">Discography</h2><div class="rule"></div>' + (DATA.easterEgg ? '<button id="egg-badge" class="egg-badge" onclick="openEggModal()" title="Hmm...">' + esc(DATA.easterEgg.badge || 'ðµ') + '</button>' : '') + '</div>';
+  let html = '<div class="discography-header"><div class="section-eyebrow">Latest Releases</div><h2 class="section-title">Discography</h2><div class="rule"></div>' + (DATA.easterEgg ? '<button id="egg-badge" class="egg-badge" onclick="openEggModal()" title="Hmm...">' + esc(DATA.easterEgg.badge || '🎵') + '</button>' : '') + '</div>';
 
   Array.from(albums.entries()).forEach(([album, songs], idx) => {
     const orderedSongs = [...songs].sort((a, b) => trackOrder(a) - trackOrder(b) || String(a.title || '').localeCompare(String(b.title || '')));
@@ -1590,6 +1595,7 @@ function renderAlbums() {
               <span class="album-badge">Album</span>
               <h2 class="album-title">${esc(album)}</h2>
               <span class="album-artist-inline">${esc(DATA.artist.name)}</span>
+              <button class="viz-btn" onclick="event.stopPropagation();openVisualizer({album:this.dataset.album})" data-album="${esc(album)}" title="Watch and listen with lyrics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h3v10H3zM8 4h3v16H8zM13 13h3v7h-3zM18 7h3v13h-3z"/></svg>Visualizer</button>
               <button class="album-share-btn" onclick="event.stopPropagation();shareAlbum('${esc(album)}')" title="Share this album" aria-label="Share this album"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></button>
             </div>
             <div class="tracklist">${trackRows}</div>
@@ -1625,6 +1631,15 @@ function htrSlugify(text) {
   text = text.replace(/[^a-z0-9]+/g, '-');
   return text.replace(/^-+|-+$/g, '');
 }
+// opens the full-screen visualizer; from the player bar it picks up the same song at the same spot
+window.openVisualizer = function(o) {
+  o = o || {};
+  var u = 'https://hellotexasrecords.com/visualizer/?artist=' + encodeURIComponent(DATA.artist.id);
+  if (o.album) u += '&album=' + encodeURIComponent(htrSlugify(o.album));
+  else if (SONGS[currentIndex]) u += '&song=' + encodeURIComponent(SONGS[currentIndex].id) + '&t=' + Math.floor(audio.currentTime || 0);
+  if (!audio.paused) togglePlay();
+  window.open(u, '_blank');
+};
 window.shareAlbum = function(albumName) {
   var artistSlug = DATA.artist.id;
   var albumSlug = htrSlugify(albumName);
@@ -1654,7 +1669,7 @@ function playIndex(idx) {
   audio.src = song.audio || song.audioSrc;
   document.getElementById('p-thumb').src = songCover(song);
   document.getElementById('p-title').textContent = song.title;
-  document.getElementById('p-sub').textContent = `${song.artist || DATA.artist.name} â¢ ${song.album || ''}`;
+  document.getElementById('p-sub').textContent = `${song.artist || DATA.artist.name} • ${song.album || ''}`;
   document.getElementById('player').classList.add('visible');
   audio.play();
   try { if (typeof gtag === 'function') gtag('event', 'play_song', { song_id: song.id, song_title: song.title, artist: song.artist || DATA.artist.name, album: song.album || '' }); } catch(e) {}
@@ -1756,7 +1771,7 @@ function playEggAlt(id) {
   audio.src = song.audio || song.audioSrc;
   document.getElementById('p-thumb').src = songCover(song);
   document.getElementById('p-title').textContent = song.title;
-  document.getElementById('p-sub').textContent = (song.artist || DATA.artist.name) + ' â¢ ' + (song.album || '') + ' (alt)';
+  document.getElementById('p-sub').textContent = (song.artist || DATA.artist.name) + ' • ' + (song.album || '') + ' (alt)';
   document.getElementById('player').classList.add('visible');
   audio.play();
   document.getElementById('p-playbtn').innerHTML = '&#10074;&#10074;';
@@ -1791,7 +1806,7 @@ function openEggModal() {
   if (!DATA.easterEgg) return;
   var body = document.getElementById('egg-modal-body');
   if (eggIsUnlocked()) {
-    body.innerHTML = '<h3>Found it.</h3><p class="egg-feedback">Already cracked â check the discography for the alternate versions.</p>';
+    body.innerHTML = '<h3>Found it.</h3><p class="egg-feedback">Already cracked — check the discography for the alternate versions.</p>';
   } else {
     body.innerHTML =
       '<h3>' + esc(DATA.easterEgg.question) + '</h3>' +
@@ -1828,7 +1843,7 @@ function checkEggAnswer() {
   var fb = document.getElementById('egg-feedback');
   if (ok1 && ok2) {
     try { localStorage.setItem(eggUnlockKey(), '1'); } catch(e) {}
-    fb.textContent = 'Got it â the alternate versions are now live in the discography.';
+    fb.textContent = 'Got it — the alternate versions are now live in the discography.';
     renderAlbums();
     setTimeout(closeEggModal, 1800);
   } else {
