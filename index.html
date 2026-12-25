@@ -1142,6 +1142,15 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
 .egg-toast{position:fixed;bottom:110px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--black);border:1px solid var(--accent);color:var(--cream);padding:.6rem 1.2rem;font-size:.78rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:998;max-width:90vw;text-align:center}
 .egg-toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
 
+.track-row{grid-template-columns:44px minmax(0,1fr) auto auto!important}
+.track-actions{display:flex;gap:.45rem;justify-content:flex-end}
+.track-share-btn svg{width:13px;height:13px;fill:currentColor}
+#p-share{margin-left:.35rem}
+@media(max-width:768px){
+  .track-row{grid-template-columns:28px minmax(0,1fr) auto!important}
+  .track-row .track-title{max-width:none!important}
+  .track-actions .track-play-btn{width:34px!important;height:34px!important}
+}
 </style>
 </head>
 <body>
@@ -1211,6 +1220,7 @@ footer{background:linear-gradient(to bottom,rgba(0,0,0,.28),rgba(0,0,0,.52)),var
       <div id="p-title" class="p-title"></div>
       <div id="p-sub" class="p-sub"></div>
       <button id="p-viz" class="viz-btn" onclick="openVisualizer()" title="See this song in the visualizer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h3v10H3zM8 4h3v16H8zM13 13h3v7h-3zM18 7h3v13h-3z"/></svg>Visualizer</button>
+      <button id="p-share" class="viz-btn" onclick="shareSong()" title="Share this song"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>Share</button>
       <button id="egg-player-hint" class="egg-player-hint" onclick="eggHintForCurrentSong()" style="display:none">Need a hint?</button>
     </div>
   </div>
@@ -1544,7 +1554,10 @@ function renderAlbums() {
           <div class="track-num">${String(i + 1).padStart(2, '0')}</div>
           <div class="track-title" title="${esc(song.title)}">${esc(song.title)}</div>
           <div class="track-badge-cell">${latestBadge}</div>
-          <button class="track-play-btn" onclick="playSongById('${esc(song.id)}')" aria-label="Play ${esc(song.title)}">&#9654;</button>
+          <div class="track-actions">
+            <button class="track-play-btn track-share-btn" onclick="shareSong('${esc(song.id)}')" title="Share this song" aria-label="Share ${esc(song.title)}"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></button>
+            <button class="track-play-btn" onclick="playSongById('${esc(song.id)}')" aria-label="Play ${esc(song.title)}">&#9654;</button>
+          </div>
           ${eggAltButton(song)}
         </div>
         ${streamingRow(song)}
@@ -1596,7 +1609,7 @@ function renderAlbums() {
               <h2 class="album-title">${esc(album)}</h2>
               <span class="album-artist-inline">${esc(DATA.artist.name)}</span>
               <button class="viz-btn" onclick="event.stopPropagation();openVisualizer({album:this.dataset.album})" data-album="${esc(album)}" title="Watch and listen with lyrics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h3v10H3zM8 4h3v16H8zM13 13h3v7h-3zM18 7h3v13h-3z"/></svg>Visualizer</button>
-              <button class="album-share-btn" onclick="event.stopPropagation();shareAlbum('${esc(album)}')" title="Share this album" aria-label="Share this album"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></button>
+              <button class="album-share-btn" onclick="event.stopPropagation();shareAlbum(this.dataset.album)" data-album="${esc(album)}" title="Share this album" aria-label="Share this album"><svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg></button>
             </div>
             <div class="tracklist">${trackRows}</div>
           </div>
@@ -1641,10 +1654,16 @@ window.openVisualizer = function(o) {
   window.open(u, '_blank');
 };
 window.shareAlbum = function(albumName) {
-  var artistSlug = DATA.artist.id;
-  var albumSlug = htrSlugify(albumName);
-  var url = 'https://hellotexasrecords.com/album/' + artistSlug + '/' + albumSlug + '/';
-  var shareTitle = albumName + ' by ' + DATA.artist.name;
+  htrShare('album/' + DATA.artist.id + '/' + htrSlugify(albumName) + '/', albumName);
+};
+// no id = whatever is in the player right now
+window.shareSong = function(id) {
+  var song = id ? SONGS.find(function(s) { return s.id === id; }) : SONGS[currentIndex];
+  if (song) htrShare('song/' + DATA.artist.id + '/' + encodeURIComponent(song.id) + '/', song.title);
+};
+function htrShare(path, name) {
+  var url = 'https://hellotexasrecords.com/' + path;
+  var shareTitle = name + ' by ' + DATA.artist.name;
   if (navigator.share) {
     navigator.share({ title: shareTitle, url: url }).catch(function(){});
   } else if (navigator.clipboard && navigator.clipboard.writeText) {
